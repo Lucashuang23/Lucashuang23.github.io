@@ -145,6 +145,19 @@ h2 span{color:var(--dim)}
 .tax{transform-origin:left;animation:tax 9s ease infinite}
 @keyframes tax{0%,60%{transform:scaleX(.15)}70%,90%{transform:scaleX(.72)}100%{transform:scaleX(.15)}}
 
+/* LinkedIn: full-width card, profile in the centre so the phone crop keeps it */
+.card.wide{grid-column:1/-1}
+.card.wide .stage{aspect-ratio:32/9}
+.otw{stroke-dasharray:277;stroke-dashoffset:277;animation:otw 8s ease-in-out infinite}
+@keyframes otw{0%,10%{stroke-dashoffset:277}40%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:277}}
+.li-line{stroke-dasharray:170;stroke-dashoffset:170;animation:liline 8s ease infinite}
+@keyframes liline{0%{stroke-dashoffset:170}30%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:170}}
+.li-tl,.li-chip{opacity:0;animation:lipop 8s ease infinite}
+@keyframes lipop{0%,5%{opacity:0;transform:translateY(8px)}15%,90%{opacity:1;transform:none}100%{opacity:0}}
+.li-role{animation:lirole 4s ease-in-out infinite}
+@keyframes lirole{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+.li-net{stroke-dasharray:4 6;animation:linet 2s linear infinite}
+@keyframes linet{to{stroke-dashoffset:-20}}
 footer{max-width:1440px;margin:0 auto;padding:40px clamp(16px,3vw,32px) 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   border-top:1px solid var(--line);color:var(--dim);font-size:13px}
 footer .ok{display:flex;align-items:center;gap:8px;font-family:var(--mono)}
@@ -154,6 +167,7 @@ footer .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:
   .pillnav{display:none}
   .badge b{display:none}.badge{padding-left:12px;white-space:nowrap;font-size:13px}
   .grid{grid-template-columns:1fr}
+  .card.wide .stage{aspect-ratio:16/9}
   .hero{margin-top:72px;border-radius:22px;min-height:560px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -168,6 +182,7 @@ footer .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:
     <a href="https://github.com/Lucashuang23" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.threads.com/@meizhoubao_" target="_blank" rel="noopener">Threads</a>
     <a href="https://substack.com/@tradiscipline" target="_blank" rel="noopener">Substack</a>
+    <a href="https://www.linkedin.com/in/jialu-huang-62a64b41a/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
   <a class="cta" href="https://tradiscipline.lucashuang23.workers.dev/" target="_blank" rel="noopener">Open Tradiscipline</a>
 </nav>
@@ -188,8 +203,8 @@ footer .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:
 </header>
 
 <section class="links" id="links">
-  <h2>Four places, <span>all moving.</span></h2>
-  <p class="lede">程式碼、短評、長文、產品——各自一個家。</p>
+  <h2>Five places, <span>all moving.</span></h2>
+  <p class="lede">程式碼、短評、長文、產品、履歷——各自一個家。</p>
 
   <div class="grid">
     <a class="card" href="https://github.com/Lucashuang23" target="_blank" rel="noopener">
@@ -365,6 +380,59 @@ footer .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:
         </svg>
       </div>
       <div class="meta"><div><h3>Tradiscipline</h3><p>交易紀律帳本：檢核表、衝動攔截、回放練習</p></div><small>App</small></div>
+      <svg class="arrow" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4m0 0H5.5M12 4v6.5" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </a>
+    <a class="card wide" href="https://www.linkedin.com/in/jialu-huang-62a64b41a/" target="_blank" rel="noopener">
+      <div class="stage">
+        <svg class="ill" viewBox="0 0 1280 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="lig" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#0f2742"/><stop offset=".8" stop-color="#0b0f14"/></radialGradient>
+            <linearGradient id="lib" x1="0" x2="1"><stop offset="0" stop-color="#0A66C2"/><stop offset="1" stop-color="#3b3f8f"/></linearGradient>
+            <clipPath id="licard"><rect x="400" y="40" width="480" height="280" rx="16"/></clipPath>
+          </defs>
+          <rect width="1280" height="360" fill="url(#lig)"/>
+          <g class="li-net" stroke="#0A66C2" stroke-opacity=".35">
+            <line x1="300" y1="180" x2="400" y2="130"/><line x1="880" y1="130" x2="980" y2="180"/>
+          </g>
+          <text x="40" y="66" class="mono" font-size="12" fill="#70b5f9" letter-spacing="2">NOW</text>
+          <line class="li-line" x1="52" y1="98" x2="52" y2="262" stroke="#0A66C2" stroke-width="2"/>
+          <g font-size="15" fill="#e6edf3">
+            <g class="li-tl"><circle cx="52" cy="104" r="6" fill="#0A66C2"/><text x="72" y="109">前瞻金融研究競賽・隊長</text></g>
+            <g class="li-tl" style="animation-delay:.5s"><circle cx="52" cy="156" r="6" fill="#0A66C2"/><text x="72" y="161">玉山 AI CUP 2026</text></g>
+            <g class="li-tl" style="animation-delay:1s"><circle cx="52" cy="208" r="6" fill="#0A66C2"/><text x="72" y="213">Tradiscipline 開發</text></g>
+            <g class="li-tl" style="animation-delay:1.5s"><circle cx="52" cy="260" r="6" fill="#0A66C2"/><text x="72" y="265">StockOS 量化系統</text></g>
+          </g>
+          <g clip-path="url(#licard)">
+            <rect x="400" y="40" width="480" height="280" fill="#161b22"/>
+            <rect x="400" y="40" width="480" height="74" fill="url(#lib)"/>
+          </g>
+          <rect x="400" y="40" width="480" height="280" rx="16" fill="none" stroke="#30363d"/>
+          <circle cx="470" cy="114" r="40" fill="#0e2a47" stroke="#161b22" stroke-width="6"/>
+          <text x="470" y="122" text-anchor="middle" font-size="22" font-weight="700" fill="#e6edf3">LH</text>
+          <circle class="otw" cx="470" cy="114" r="44" fill="none" stroke="#3fb950" stroke-width="5" stroke-linecap="round" transform="rotate(-90 470 114)"/>
+          <rect class="li-in" x="826" y="58" width="36" height="36" rx="6" fill="#fff"/>
+          <text class="li-in" x="844" y="85" text-anchor="middle" font-size="22" font-weight="800" fill="#0A66C2">in</text>
+          <text x="428" y="192" font-size="24" font-weight="700" fill="#f4efe6">Lucas Huang</text>
+          <text x="428" y="218" font-size="14" fill="#c9d1d9">Quant Research &amp; Fintech ・ Law × Code</text>
+          <text x="428" y="240" class="mono" font-size="12" fill="#7d8590">Taipei ・ Remote</text>
+          <g font-size="12.5" fill="#70b5f9">
+            <g class="li-chip"><rect x="428" y="262" width="66" height="28" rx="14" fill="none" stroke="#0A66C2"/><text x="461" y="281" text-anchor="middle">Python</text></g>
+            <g class="li-chip" style="animation-delay:.25s"><rect x="502" y="262" width="96" height="28" rx="14" fill="none" stroke="#0A66C2"/><text x="550" y="281" text-anchor="middle">Backtesting</text></g>
+            <g class="li-chip" style="animation-delay:.5s"><rect x="606" y="262" width="54" height="28" rx="14" fill="none" stroke="#0A66C2"/><text x="633" y="281" text-anchor="middle">Risk</text></g>
+            <g class="li-chip" style="animation-delay:.75s"><rect x="668" y="262" width="96" height="28" rx="14" fill="none" stroke="#0A66C2"/><text x="716" y="281" text-anchor="middle">法律 × 程式</text></g>
+          </g>
+          <text x="980" y="66" class="mono" font-size="12" fill="#3fb950" letter-spacing="2">OPEN TO</text>
+          <g font-size="14" fill="#e6edf3">
+            <g class="li-role"><rect x="980" y="88" width="110" height="34" rx="17" fill="rgba(63,185,80,.12)" stroke="#3fb950" stroke-opacity=".5"/><text x="1035" y="110" text-anchor="middle">量化分析師</text></g>
+            <g class="li-role" style="animation-delay:.6s"><rect x="1100" y="88" width="110" height="34" rx="17" fill="rgba(63,185,80,.12)" stroke="#3fb950" stroke-opacity=".5"/><text x="1155" y="110" text-anchor="middle">風險分析師</text></g>
+            <g class="li-role" style="animation-delay:1.2s"><rect x="980" y="134" width="110" height="34" rx="17" fill="rgba(63,185,80,.12)" stroke="#3fb950" stroke-opacity=".5"/><text x="1035" y="156" text-anchor="middle">資料分析師</text></g>
+            <g class="li-role" style="animation-delay:1.8s"><rect x="1100" y="134" width="110" height="34" rx="17" fill="rgba(63,185,80,.12)" stroke="#3fb950" stroke-opacity=".5"/><text x="1155" y="156" text-anchor="middle">資料工程師</text></g>
+            <g class="li-role" style="animation-delay:2.4s"><rect x="980" y="180" width="110" height="34" rx="17" fill="rgba(63,185,80,.12)" stroke="#3fb950" stroke-opacity=".5"/><text x="1035" y="202" text-anchor="middle">軟體工程師</text></g>
+          </g>
+          <text x="980" y="250" class="mono" font-size="12" fill="#7d8590">Full-time ・ Internship</text>
+        </svg>
+      </div>
+      <div class="meta"><div><h3>LinkedIn</h3><p>量化研究 × 金融科技，目前開放全職與實習機會</p></div><small>in/jialu-huang</small></div>
       <svg class="arrow" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4m0 0H5.5M12 4v6.5" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round"/></svg>
     </a>
   </div>
