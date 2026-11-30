@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Helvetica,Arial' font-weight='700' font-size='30' fill='%23f4efe6'%3ELH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0a0b; --panel:#111113; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
@@ -94,32 +94,56 @@ h2 span{color:var(--dim)}
 .card:hover .arrow{opacity:1;transform:none}
 .card:hover .meta small{opacity:0}
 
-/* stage: github */
-.gh{background:radial-gradient(ellipse at 30% 20%,#14233a,#0b0f16 70%);display:grid;place-items:center}
-.contrib{display:grid;grid-template-columns:repeat(26,1fr);gap:4px;width:84%}
-.contrib i{aspect-ratio:1;border-radius:3px;background:#1a222c;animation:lit 6s ease-in-out infinite}
-@keyframes lit{0%,100%{background:#1a222c}50%{background:var(--c)}}
-.gh-tag{position:absolute;left:20px;bottom:16px;font-family:var(--mono);font-size:13px;color:#8fb4d8}
-/* stage: threads */
-.th{background:radial-gradient(ellipse at 70% 30%,#3a1a26,#0d0a0c 70%);display:grid;place-items:center}
-.th .at{font-size:clamp(90px,14vw,170px);font-weight:500;color:var(--text);line-height:1;animation:spin 14s linear infinite;opacity:.92}
-@keyframes spin{to{transform:rotate(360deg)}}
-.th .ring{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(244,239,230,.15);animation:spin 40s linear infinite reverse}
-.th .handle{position:absolute;left:20px;bottom:16px;font-family:var(--mono);font-size:13px;color:#e6a3b4}
-/* stage: substack */
-.ss{background:linear-gradient(160deg,#f4efe6,#e9e0cf);color:#1a1712;padding:7% 9%;display:flex;flex-direction:column;gap:12px}
-.ss .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#c2552a}
-.ss .title{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(22px,3vw,38px);line-height:1.08;letter-spacing:-.02em;max-width:85%}
-.ss .lines{display:flex;flex-direction:column;gap:8px;margin-top:auto}
-.ss .lines i{height:7px;border-radius:4px;background:#d6cbb6;transform-origin:left;animation:type 5s ease-in-out infinite}
-.ss .lines i:nth-child(2){width:88%;animation-delay:.4s}.ss .lines i:nth-child(3){width:70%;animation-delay:.8s}
-@keyframes type{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
-.ss .logo{position:absolute;right:7%;top:12%;width:34px;height:38px}
-/* stage: tradiscipline */
-.td{background:radial-gradient(ellipse at 50% 120%,#3a2410,#0c0a08 70%)}
-.td svg{position:absolute;inset:0;width:100%;height:100%}
-.td .label{position:absolute;left:20px;top:16px;font-family:var(--mono);font-size:12px;color:#e8a06d;letter-spacing:.08em}
-.td .rule{position:absolute;left:20px;bottom:16px;font-size:13px;color:#cfc6b8}
+/* illustrations: every stage is one SVG (viewBox 640x360) so it scales the same on phone and desktop */
+.stage svg.ill{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ill *{transform-box:fill-box}
+.ill text{font-family:var(--sans)}
+.ill .mono{font-family:var(--mono)}
+.ill .serif{font-family:"Noto Serif TC","Songti TC",Georgia,serif}
+
+/* GitHub: terminal types the real repo list, branch graph commits */
+.gh-type{animation:typecycle 9s steps(28) infinite}
+.gh-l1{animation-delay:0s}.gh-l2{animation-delay:.5s}.gh-l3{animation-delay:.9s}.gh-l4{animation-delay:1.3s}.gh-l5{animation-delay:1.9s}.gh-l6{animation-delay:2.4s}
+@keyframes typecycle{0%{transform:translateX(0)}12%,88%{transform:translateX(102%)}100%{transform:translateX(102%)}}
+.caret{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.node{transform-origin:center;animation:commit 6s ease-in-out infinite}
+.node:nth-of-type(2){animation-delay:.6s}.node:nth-of-type(3){animation-delay:1.2s}.node:nth-of-type(4){animation-delay:1.8s}.node:nth-of-type(5){animation-delay:2.4s}.node:nth-of-type(6){animation-delay:3s}
+@keyframes commit{0%,100%{transform:scale(1)}8%{transform:scale(1.6)}16%{transform:scale(1)}}
+.branch{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 6s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:420}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+
+/* Threads / 美洲報: logo draws itself, feed scrolls, hearts pop */
+.th-logo{stroke-dasharray:600;stroke-dashoffset:600;animation:drawlogo 7s ease-in-out infinite}
+@keyframes drawlogo{0%{stroke-dashoffset:600}40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-600}}
+.feed{animation:feed 12s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes feed{0%,22%{transform:translateY(0)}30%,55%{transform:translateY(-96px)}63%,88%{transform:translateY(-192px)}96%,100%{transform:translateY(-288px)}}
+.heart{transform-origin:center;animation:heart 4s ease-in-out infinite}
+.heart.h2{animation-delay:1.3s}.heart.h3{animation-delay:2.6s}
+@keyframes heart{0%,60%,100%{transform:scale(1);fill:none}66%{transform:scale(1.5);fill:#C9A44C}74%,96%{transform:scale(1);fill:#C9A44C}}
+
+/* Substack: the article's own argument as a chart */
+.bar-a{transform-origin:left;animation:grow 7s cubic-bezier(.2,.7,.2,1) infinite}
+.bar-b{transform-origin:left;animation:grow 7s cubic-bezier(.2,.7,.2,1) infinite;animation-delay:.5s}
+@keyframes grow{0%{transform:scaleX(0)}25%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.fadein{animation:fadecyc 7s ease infinite}
+.fadein.d1{animation-delay:.9s}.fadein.d2{animation-delay:1.4s}
+@keyframes fadecyc{0%,15%{opacity:0}30%,85%{opacity:1}100%{opacity:0}}
+.env{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+
+/* Tradiscipline: checklist ticks, impulsive click gets blocked */
+.tick{stroke-dasharray:20;stroke-dashoffset:20;animation:tick 9s ease infinite}
+.tick.t2{animation-delay:.7s}.tick.t3{animation-delay:1.4s}
+@keyframes tick{0%,8%{stroke-dashoffset:20}14%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:20}}
+.cursor{animation:cursor 9s ease-in-out infinite}
+@keyframes cursor{0%,30%{transform:translate(120px,90px);opacity:0}36%{opacity:1}48%,54%{transform:translate(0,0);opacity:1}58%{transform:translate(0,0) scale(.85)}62%,90%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+.shield{transform-origin:center;animation:shield 9s cubic-bezier(.2,.9,.3,1.3) infinite}
+@keyframes shield{0%,57%{transform:scale(.6);opacity:0}64%,90%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
+.spike{transform-origin:bottom;animation:spike 9s ease infinite}
+@keyframes spike{0%,40%{transform:scaleY(.2)}52%,90%{transform:scaleY(1)}100%{transform:scaleY(.2)}}
+.tax{transform-origin:left;animation:tax 9s ease infinite}
+@keyframes tax{0%,60%{transform:scaleX(.15)}70%,90%{transform:scaleX(.72)}100%{transform:scaleX(.15)}}
 
 footer{max-width:1440px;margin:0 auto;padding:40px clamp(16px,3vw,32px) 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   border-top:1px solid var(--line);color:var(--dim);font-size:13px}
@@ -131,8 +155,6 @@ footer .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:
   .badge b{display:none}.badge{padding-left:12px;white-space:nowrap;font-size:13px}
   .grid{grid-template-columns:1fr}
   .hero{margin-top:72px;border-radius:22px;min-height:560px}
-  .contrib{grid-template-columns:repeat(18,1fr)}
-  .contrib i:nth-child(n+127){display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
@@ -171,31 +193,178 @@ footer .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:
 
   <div class="grid">
     <a class="card" href="https://github.com/Lucashuang23" target="_blank" rel="noopener">
-      <div class="stage gh"><span class="live">LIVE</span><div class="contrib" id="contrib"></div><span class="gh-tag">$ git log --author=lucas</span></div>
-      <div class="meta"><div><h3>GitHub</h3><p>量化研究、自動化交易與工具原始碼</p></div><small>@Lucashuang23</small></div>
+      <div class="stage"><span class="live">LIVE</span>
+        <svg class="ill" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><clipPath id="term"><rect x="32" y="80" width="344" height="244"/></clipPath><radialGradient id="ghg" cx="25%" cy="10%" r="90%"><stop offset="0" stop-color="#16243a"/><stop offset=".7" stop-color="#0d1117"/></radialGradient></defs>
+          <rect width="640" height="360" fill="url(#ghg)"/>
+          <rect x="32" y="40" width="344" height="284" rx="12" fill="#161b22" stroke="#30363d"/>
+          <circle cx="52" cy="60" r="5" fill="#ff5f57"/><circle cx="68" cy="60" r="5" fill="#febc2e"/><circle cx="84" cy="60" r="5" fill="#28c840"/>
+          <text x="204" y="64" text-anchor="middle" class="mono" font-size="11" fill="#7d8590">~/Lucashuang23</text>
+          <line x1="32" y1="78" x2="376" y2="78" stroke="#30363d"/>
+          <g class="mono" font-size="13">
+            <text x="52" y="110"><tspan fill="#3fb950">$</tspan><tspan fill="#e6edf3"> gh repo list</tspan></text>
+            <g clip-path="url(#term)"><rect class="gh-type gh-l1" x="50" y="96" width="320" height="20" fill="#161b22"/></g>
+            <text x="52" y="142"><tspan fill="#79c0ff">quant-research-portfolio</tspan><tspan fill="#7d8590">  Py</tspan></text>
+            <g clip-path="url(#term)"><rect class="gh-type gh-l2" x="50" y="128" width="320" height="20" fill="#161b22"/></g>
+            <text x="52" y="172"><tspan fill="#79c0ff">quant-factor-ml</tspan><tspan fill="#7d8590">           Py</tspan></text>
+            <g clip-path="url(#term)"><rect class="gh-type gh-l3" x="50" y="158" width="320" height="20" fill="#161b22"/></g>
+            <text x="52" y="202"><tspan fill="#79c0ff">security-audit-squad</tspan><tspan fill="#7d8590">      Sh</tspan></text>
+            <g clip-path="url(#term)"><rect class="gh-type gh-l4" x="50" y="188" width="320" height="20" fill="#161b22"/></g>
+            <text x="52" y="240" fill="#7d8590"># out-of-sample, costs in</text>
+            <g clip-path="url(#term)"><rect class="gh-type gh-l5" x="50" y="226" width="320" height="20" fill="#161b22"/></g>
+            <text x="52" y="270" fill="#3fb950"># negative results reported</text>
+            <g clip-path="url(#term)"><rect class="gh-type gh-l6" x="50" y="256" width="320" height="20" fill="#161b22"/></g>
+            <text x="52" y="302" fill="#3fb950">$</text><rect class="caret" x="64" y="291" width="8" height="14" fill="#e6edf3"/>
+          </g>
+          <line x1="432" y1="56" x2="432" y2="320" stroke="#30363d" stroke-width="2"/>
+          <path class="branch" d="M432 96 C432 126 482 120 482 150 L482 236 C482 266 432 260 432 290" fill="none" stroke="#3fb950" stroke-width="2"/>
+          <g>
+            <circle class="node" cx="432" cy="76" r="6" fill="#0d1117" stroke="#7d8590" stroke-width="2"/>
+            <circle class="node" cx="482" cy="156" r="6" fill="#3fb950"/>
+            <circle class="node" cx="482" cy="196" r="6" fill="#3fb950"/>
+            <circle class="node" cx="482" cy="236" r="6" fill="#3fb950"/>
+            <circle class="node" cx="432" cy="290" r="7" fill="#0d1117" stroke="#3fb950" stroke-width="2.5"/>
+          </g>
+          <g class="mono" font-size="11" fill="#9aa4b0">
+            <text x="496" y="160">MA200 timing</text>
+            <text x="496" y="200">factor model</text>
+            <text x="496" y="240">alpha attrib.</text>
+            <text x="446" y="80" fill="#7d8590">main</text>
+            <text x="446" y="294" fill="#3fb950">merge</text>
+          </g>
+        </svg>
+      </div>
+      <div class="meta"><div><h3>GitHub</h3><p>量化研究作品集：樣本外測試、含成本，負面結果照樣寫</p></div><small>@Lucashuang23</small></div>
       <svg class="arrow" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4m0 0H5.5M12 4v6.5" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round"/></svg>
     </a>
 
     <a class="card" href="https://www.threads.com/@meizhoubao_" target="_blank" rel="noopener">
-      <div class="stage th"><span class="live">LIVE</span><div class="ring"></div><div class="at">@</div><span class="handle">美洲報 · 每日市場短評</span></div>
-      <div class="meta"><div><h3>Threads</h3><p>美股、台股與總經的即時觀點</p></div><small>@meizhoubao_</small></div>
+      <div class="stage"><span class="live">LIVE</span>
+        <svg class="ill" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="thg" cx="20%" cy="30%" r="90%"><stop offset="0" stop-color="#132a4d"/><stop offset=".75" stop-color="#0B1B33"/><stop offset="1" stop-color="#08090C"/></radialGradient>
+            <clipPath id="screen"><rect x="372" y="74" width="206" height="286"/></clipPath>
+          </defs>
+          <rect width="640" height="360" fill="url(#thg)"/>
+          <text class="th-logo" x="34" y="196" font-size="168" font-weight="500" fill="none" stroke="#C9A44C" stroke-width="2.5">@</text>
+          <text class="serif" x="40" y="262" font-size="30" font-weight="700" fill="#F4EFE3">美洲報</text>
+          <text class="mono" x="40" y="290" font-size="12" fill="#C9A44C" letter-spacing="1">每日美股 × 台股重點</text>
+          <rect x="358" y="34" width="234" height="360" rx="30" fill="#0e1729" stroke="rgba(201,164,76,.35)" stroke-width="1.5"/>
+          <rect x="446" y="46" width="58" height="14" rx="7" fill="#08090C"/>
+          <g clip-path="url(#screen)">
+            <g class="feed">
+              <g id="p1">
+                <circle cx="390" cy="92" r="11" fill="#C9A44C"/><text x="390" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0B1B33">美</text>
+                <text x="408" y="90" font-size="11" font-weight="600" fill="#F4EFE3">meizhoubao_</text><text x="408" y="104" class="mono" font-size="9" fill="#C9A44C">美股</text>
+                <text x="380" y="126" font-size="12.5" fill="#dfe4ee">11/27 美股提前收盤</text>
+                <text x="380" y="145" font-size="12.5" fill="#9fb0c8">那指 +2.31%・道瓊 +1.18%</text>
+                <path class="heart h1" d="M386 158c-3-4-9-2-7 3l7 6 7-6c2-5-4-7-7-3z" stroke="#C9A44C" stroke-width="1.4" fill="none"/>
+                <line x1="372" y1="172" x2="578" y2="172" stroke="rgba(244,239,227,.08)"/>
+              </g>
+              <g transform="translate(0 96)">
+                <circle cx="390" cy="92" r="11" fill="#C9A44C"/><text x="390" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0B1B33">美</text>
+                <text x="408" y="90" font-size="11" font-weight="600" fill="#F4EFE3">meizhoubao_</text><text x="408" y="104" class="mono" font-size="9" fill="#C9A44C">台股</text>
+                <text x="380" y="126" font-size="12.5" fill="#dfe4ee">台積電收 2,180 元撐盤</text>
+                <text x="380" y="145" font-size="12.5" fill="#9fb0c8">加權指數 +0.40%</text>
+                <path class="heart h2" d="M386 158c-3-4-9-2-7 3l7 6 7-6c2-5-4-7-7-3z" stroke="#C9A44C" stroke-width="1.4" fill="none"/>
+                <line x1="372" y1="172" x2="578" y2="172" stroke="rgba(244,239,227,.08)"/>
+              </g>
+              <g transform="translate(0 192)">
+                <circle cx="390" cy="92" r="11" fill="#C9A44C"/><text x="390" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0B1B33">美</text>
+                <text x="408" y="90" font-size="11" font-weight="600" fill="#F4EFE3">meizhoubao_</text><text x="408" y="104" class="mono" font-size="9" fill="#C9A44C">台股</text>
+                <text x="380" y="126" font-size="12.5" fill="#dfe4ee">外資賣超 296.28 億</text>
+                <text x="380" y="145" font-size="12.5" fill="#9fb0c8">本週加權累計 +9.09%</text>
+                <path class="heart h3" d="M386 158c-3-4-9-2-7 3l7 6 7-6c2-5-4-7-7-3z" stroke="#C9A44C" stroke-width="1.4" fill="none"/>
+                <line x1="372" y1="172" x2="578" y2="172" stroke="rgba(244,239,227,.08)"/>
+              </g>
+              <use href="#p1" y="288"/>
+              <g transform="translate(0 384)">
+                <circle cx="390" cy="92" r="11" fill="#C9A44C"/><text x="390" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0B1B33">美</text>
+                <text x="408" y="90" font-size="11" font-weight="600" fill="#F4EFE3">meizhoubao_</text><text x="408" y="104" class="mono" font-size="9" fill="#C9A44C">台股</text>
+                <text x="380" y="126" font-size="12.5" fill="#dfe4ee">台積電收 2,180 元撐盤</text>
+                <text x="380" y="145" font-size="12.5" fill="#9fb0c8">加權指數 +0.40%</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="meta"><div><h3>Threads</h3><p>美洲報：每天的美股與台股重點，附原始來源</p></div><small>@meizhoubao_</small></div>
       <svg class="arrow" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4m0 0H5.5M12 4v6.5" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round"/></svg>
     </a>
 
-    <a class="card" href="https://substack.com/@tradiscipline" target="_blank" rel="noopener">
-      <div class="stage ss">
-        <svg class="logo" viewBox="0 0 24 27" fill="#c2552a"><rect width="24" height="3" rx=".5"/><rect y="6" width="24" height="3" rx=".5"/><path d="M0 12h24v15l-12-6.5L0 27z"/></svg>
-        <span class="kicker">LONG-FORM · NEWSLETTER</span>
-        <span class="title">把市場的噪音，寫成看得懂的訊號。</span>
-        <div class="lines"><i></i><i></i><i></i></div>
+    <a class="card" href="https://tradiscipline.substack.com/p/etf" target="_blank" rel="noopener">
+      <div class="stage">
+        <svg class="ill" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .06"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter></defs>
+          <rect width="640" height="360" fill="#F4EFE3"/>
+          <rect width="640" height="360" fill="#F4EFE3" filter="url(#paper)"/>
+          <g fill="#FF6719" transform="translate(36 34) scale(.72)"><rect width="24" height="3"/><rect y="6" width="24" height="3"/><path d="M0 12h24v15l-12-6.5L0 27z"/></g>
+          <text x="64" y="50" class="mono" font-size="11" fill="#b4532a" letter-spacing="1.5">LATEST · 2026.11.29</text>
+          <text x="36" y="106" class="serif" font-size="34" font-weight="700" fill="#1a1712">寫給我爸的</text>
+          <text x="36" y="148" class="serif" font-size="34" font-weight="700" fill="#1a1712">ETF 筆記</text>
+          <text x="36" y="182" font-size="15" fill="#5b544a">經理費真的太貴嗎？</text>
+          <g transform="translate(500 44)"><g class="env">
+            <rect width="88" height="60" rx="6" fill="#fffaf0" stroke="#1a1712" stroke-width="1.5"/>
+            <path d="M2 4l42 30 42-30" fill="none" stroke="#1a1712" stroke-width="1.5"/>
+            <circle cx="80" cy="6" r="9" fill="#FF6719"/><text x="80" y="10" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
+          </g></g>
+          <line x1="36" y1="210" x2="604" y2="210" stroke="#1a1712" stroke-opacity=".15"/>
+          <text x="36" y="236" font-size="12" fill="#5b544a">省下的經理費</text>
+          <rect class="bar-a" x="36" y="244" width="42" height="18" fill="#1a1712"/>
+          <text class="fadein d1 mono" x="86" y="258" font-size="13" font-weight="500" fill="#1a1712">0.1%</text>
+          <text x="36" y="290" font-size="12" fill="#5b544a">大跌心慌賣掉，少賺</text>
+          <rect class="bar-b" x="36" y="298" width="504" height="18" fill="#FF6719"/>
+          <text class="fadein d2 mono" x="550" y="312" font-size="15" font-weight="500" fill="#c2410c">1.2%</text>
+          <text x="36" y="342" font-size="10" fill="#8a8173">數字出自本篇文章</text>
+        </svg>
       </div>
-      <div class="meta"><div><h3>Substack</h3><p>深度長文與每週電子報</p></div><small>@tradiscipline</small></div>
+      <div class="meta"><div><h3>Substack</h3><p>最新一篇：用四張真實數據圖，帶家人看懂 ETF 費用</p></div><small>@tradiscipline</small></div>
       <svg class="arrow" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4m0 0H5.5M12 4v6.5" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round"/></svg>
     </a>
 
     <a class="card" href="https://tradiscipline.lucashuang23.workers.dev/" target="_blank" rel="noopener">
-      <div class="stage td"><span class="live">LIVE</span><span class="label">TRADISCIPLINE · DAILY BIAS</span><svg id="candles" viewBox="0 0 640 360" preserveAspectRatio="none"></svg><span class="rule">先寫計畫，再按下單。</span></div>
-      <div class="meta"><div><h3>Tradiscipline</h3><p>交易紀律帳本：計畫、復盤、回放練習</p></div><small>App</small></div>
+      <div class="stage"><span class="live">LIVE</span>
+        <svg class="ill" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><radialGradient id="tdg" cx="30%" cy="110%" r="100%"><stop offset="0" stop-color="#3a2410"/><stop offset=".7" stop-color="#0c0a08"/></radialGradient></defs>
+          <rect width="640" height="360" fill="url(#tdg)"/>
+          <text x="32" y="44" class="mono" font-size="11" fill="#e8a06d" letter-spacing="1.5">TRADISCIPLINE</text>
+          <g stroke-width="1.4">
+            <line x1="44" y1="250" x2="44" y2="290" stroke="#5a4a3c"/><rect x="38" y="258" width="12" height="22" rx="1.5" fill="#5a4a3c"/>
+            <line x1="70" y1="232" x2="70" y2="276" stroke="#e8743b"/><rect x="64" y="240" width="12" height="28" rx="1.5" fill="#e8743b"/>
+            <line x1="96" y1="236" x2="96" y2="270" stroke="#5a4a3c"/><rect x="90" y="242" width="12" height="18" rx="1.5" fill="#5a4a3c"/>
+            <line x1="122" y1="214" x2="122" y2="256" stroke="#e8743b"/><rect x="116" y="222" width="12" height="26" rx="1.5" fill="#e8743b"/>
+            <line x1="148" y1="206" x2="148" y2="240" stroke="#e8743b"/><rect x="142" y="212" width="12" height="20" rx="1.5" fill="#e8743b"/>
+            <line x1="174" y1="210" x2="174" y2="246" stroke="#5a4a3c"/><rect x="168" y="216" width="12" height="22" rx="1.5" fill="#5a4a3c"/>
+            <line x1="200" y1="196" x2="200" y2="232" stroke="#e8743b"/><rect x="194" y="202" width="12" height="22" rx="1.5" fill="#e8743b"/>
+            <line x1="226" y1="200" x2="226" y2="230" stroke="#5a4a3c"/><rect x="220" y="206" width="12" height="16" rx="1.5" fill="#5a4a3c"/>
+            <line x1="252" y1="186" x2="252" y2="222" stroke="#e8743b"/><rect x="246" y="192" width="12" height="22" rx="1.5" fill="#e8743b"/>
+            <g class="spike"><line x1="290" y1="88" x2="290" y2="214" stroke="#ff8a4c"/><rect x="283" y="96" width="14" height="110" rx="1.5" fill="#ff8a4c"/></g>
+          </g>
+          <text x="262" y="78" class="mono" font-size="10" fill="#ff8a4c">FOMO</text>
+          <line x1="32" y1="304" x2="330" y2="304" stroke="#e8743b" stroke-opacity=".25" stroke-dasharray="3 5"/>
+          <rect x="360" y="44" width="250" height="276" rx="14" fill="#17120d" stroke="rgba(232,160,109,.25)"/>
+          <text x="380" y="76" font-size="15" font-weight="700" fill="#f4efe6">進場檢核表</text>
+          <g font-size="12.5" fill="#cfc6b8">
+            <rect x="380" y="98" width="16" height="16" rx="4" fill="none" stroke="#e8743b"/><path class="tick t1" d="M383 106l4 4 7-8" fill="none" stroke="#e8743b" stroke-width="2" stroke-linecap="round"/><text x="406" y="111">H4 方向一致</text>
+            <rect x="380" y="130" width="16" height="16" rx="4" fill="none" stroke="#e8743b"/><path class="tick t2" d="M383 138l4 4 7-8" fill="none" stroke="#e8743b" stroke-width="2" stroke-linecap="round"/><text x="406" y="143">收體確認，不看插針</text>
+            <rect x="380" y="162" width="16" height="16" rx="4" fill="none" stroke="#e8743b"/><path class="tick t3" d="M383 170l4 4 7-8" fill="none" stroke="#e8743b" stroke-width="2" stroke-linecap="round"/><text x="406" y="175">R:R ≥ 2</text>
+            <rect x="380" y="194" width="16" height="16" rx="4" fill="none" stroke="#6d6256" stroke-dasharray="3 3"/><text x="406" y="207" fill="#8a7f72">寫下停損位置</text>
+          </g>
+          <text x="380" y="238" font-size="11" fill="#8a7f72">情緒稅</text>
+          <rect x="426" y="231" width="164" height="7" rx="3.5" fill="#2a2119"/>
+          <rect class="tax" x="426" y="231" width="164" height="7" rx="3.5" fill="#e8743b"/>
+          <rect x="380" y="260" width="210" height="34" rx="17" fill="#2a2119"/>
+          <text x="485" y="282" text-anchor="middle" font-size="13" font-weight="600" fill="#6d6256">下單</text>
+          <g class="shield">
+            <rect x="398" y="118" width="174" height="74" rx="14" fill="#e8743b"/>
+            <path d="M424 136l12-5 12 5v9c0 8-6 13-12 15-6-2-12-7-12-15z" fill="#0c0a08"/>
+            <text x="458" y="152" font-size="16" font-weight="700" fill="#0c0a08">衝動攔截</text>
+            <text x="458" y="172" font-size="11" fill="#2a160a">停損還沒寫</text>
+          </g>
+          <g class="cursor" transform="translate(0 0)"><g transform="translate(532 272)"><path d="M0 0l0 17 4.5-4 3 7 3-1.3-3-6.8 6-.4z" fill="#f4efe6" stroke="#0c0a08" stroke-width="1"/></g></g>
+        </svg>
+      </div>
+      <div class="meta"><div><h3>Tradiscipline</h3><p>交易紀律帳本：檢核表、衝動攔截、回放練習</p></div><small>App</small></div>
       <svg class="arrow" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4m0 0H5.5M12 4v6.5" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round"/></svg>
     </a>
   </div>
@@ -207,30 +376,6 @@ footer .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:
 </footer>
 
 <script>
-// github contribution grid
-(function(){
-  const g=document.getElementById('contrib'), cols=['#0e4429','#006d32','#26a641','#39d353'];
-  for(let i=0;i<26*7;i++){const c=document.createElement('i');
-    if(Math.random()<.55){c.style.setProperty('--c',cols[Math.floor(Math.random()*4)]);c.style.animationDelay=(Math.random()*6).toFixed(2)+'s'}
-    else c.style.animation='none';
-    g.appendChild(c)}
-})();
-// candlesticks that keep printing
-(function(){
-  const svg=document.getElementById('candles'), N=32, W=640, H=360, w=W/N;
-  let p=180, data=[];
-  function next(){const o=p, c=Math.max(70,Math.min(290,o+(Math.random()-.47)*34));
-    const h=Math.min(o,c)-Math.random()*18, l=Math.max(o,c)+Math.random()*18; p=c; return {o,c,h,l}}
-  for(let i=0;i<N;i++)data.push(next());
-  function draw(){svg.innerHTML='';
-    data.forEach((d,i)=>{const x=i*w+w/2, up=d.c<d.o, col=up?'#e8743b':'#5a4a3c';
-      svg.insertAdjacentHTML('beforeend',`<line x1="${x}" x2="${x}" y1="${d.h}" y2="${d.l}" stroke="${col}" stroke-width="1.4"/>`+
-        `<rect x="${x-w*.3}" y="${Math.min(d.o,d.c)}" width="${w*.6}" height="${Math.max(2,Math.abs(d.c-d.o))}" rx="1.5" fill="${col}"/>`)});
-    const last=data[N-1].c;
-    svg.insertAdjacentHTML('beforeend',`<line x1="0" x2="${W}" y1="${last}" y2="${last}" stroke="#e8743b" stroke-dasharray="4 6" stroke-opacity=".5"/>`)}
-  draw();
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(()=>{data.shift();data.push(next());draw()},900);
-})();
 // reveal on scroll
 (function(){
   const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*90);io.unobserve(e.target)}}),{threshold:.15});
